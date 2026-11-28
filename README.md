@@ -2,9 +2,17 @@
 
 **▶ 在线观看（网页播放器）：<https://lp5271234.github.io/christmas-tree/>**
 
-成片：[`previews/christmas_tree.mp4`](previews/christmas_tree.mp4)（1280×720 / 30fps / 20s / H.264 / 8.9 MB，无音轨）
-
 [![成片关键帧](previews/final.jpg)](https://lp5271234.github.io/christmas-tree/)
+
+| 规格 | 文件 | 体积 | 说明 |
+| --- | --- | --- | --- |
+| 1080p60 · CRF16 | [`previews/christmas_tree.mp4`](previews/christmas_tree.mp4) | 19.7 MB | 默认播放版，1920×1080 原生渲染，≈8.3 Mbps |
+| 1440p60 · CRF18 | [`previews/christmas_tree_1440p60.mp4`](previews/christmas_tree_1440p60.mp4) | 23.2 MB | 超清母版，高 DPI/大屏用 |
+| 720p30 · CRF18 | [`previews/christmas_tree_720p.mp4`](previews/christmas_tree_720p.mp4) | 8.5 MB | 早期版本，省流对照 |
+
+画质对比（同为 1:1 像素裁切，左旧 720p 全屏放大 / 右 1080p 原生重渲）：[`previews/compare_720_vs_1080.png`](previews/compare_720_vs_1080.png)
+
+> 高清版用的是**同一份 `christmas_tree.py`**，只是把 `--width/--height/--fps` 提到 1920×1080/60，并收紧编码参数（CRF16、aq-mode=3）。脚本内所有几何都按 `sx/sy` 缩放，所以高分辨率是真正多出来的细节，不是把 720p 放大。
 
 ---
 

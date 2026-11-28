@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>极光粒子圣诞树 · 程序动画</title>
-<meta name="description" content="NumPy 逐帧渲染的 20 秒极光粒子圣诞树程序动画，1280x720 / 30fps / H.264。">
+<title>极光粒子圣诞树 · 程序动画 1080p60</title>
+<meta name="description" content="NumPy 逐帧渲染的 20 秒极光粒子圣诞树程序动画，原生 1920x1080 / 60fps / H.264 高码率母版。">
 <style>
   :root{
     --bg:#05070f; --panel:#0b1220; --line:#1c2a44;
@@ -25,12 +25,24 @@
     border:1px solid var(--line); box-shadow:0 18px 60px -20px rgba(0,0,0,.9), 0 0 0 1px rgba(127,227,192,.06);
   }
   video{display:block;width:100%;height:auto;background:#000}
-  .meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}
+  .qbar{
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+    margin:12px 0 0;font-size:12.5px;color:var(--dim)
+  }
+  .qbtn{
+    cursor:pointer;font:inherit;font-size:12.5px;color:var(--dim);
+    background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px 11px;
+    transition:.16s
+  }
+  .qbtn:hover{color:var(--fg);border-color:#2f4a72}
+  .qbtn.on{color:#052018;background:linear-gradient(135deg,#7fe3c0,#4fc3a1);border-color:transparent;font-weight:600}
+  .meta{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 26px}
   .pill{
     font-size:12.5px;color:var(--dim);border:1px solid var(--line);background:var(--panel);
     padding:5px 11px;border-radius:999px;white-space:nowrap
   }
   .pill b{color:var(--fg);font-weight:600}
+  .pill.hot b{color:var(--accent)}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:0 0 26px}
   .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
   .card h3{margin:0 0 8px;font-size:14px;color:var(--accent);font-weight:600;letter-spacing:.3px}
@@ -46,6 +58,7 @@
   a.btn.primary:hover{filter:brightness(1.12);color:#fff}
   .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:0 0 30px}
   .shots img{width:100%;border-radius:10px;border:1px solid var(--line);display:block}
+  .cmp{width:100%;border-radius:12px;border:1px solid var(--line);display:block}
   h2{font-size:16px;margin:30px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line);color:var(--fg)}
   pre{
     background:#070c16;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;
@@ -56,7 +69,6 @@
   .hint{color:var(--dim);font-size:12.5px;margin:10px 0 0}
   footer{margin-top:40px;color:#5f7396;font-size:12.5px;text-align:center}
   footer a{color:var(--accent);text-decoration:none}
-  code.inline{background:#101a2c;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:12.5px}
 </style>
 </head>
 <body>
@@ -65,27 +77,42 @@
   <p class="sub">NumPy 逐帧计算的 20 秒程序动画 —— 极光夜空、粒子锥形树、七圈螺旋光带、八芒星、彩球、水面涟漪与 Merry Christmas 淡入。不是剪辑原视频，每一帧都由代码算出来。</p>
 
   <div class="player">
-    <video id="v" src="previews/christmas_tree.mp4" poster="previews/final.jpg"
-           controls autoplay muted loop playsinline preload="auto"></video>
+    <video id="v" poster="previews/final.jpg" controls autoplay muted loop playsinline preload="auto">
+      <source id="src" src="previews/christmas_tree.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <div class="qbar">
+    <span>画质</span>
+    <button class="qbtn on" data-q="1080">1080p60 · 高画质</button>
+    <button class="qbtn" data-q="1440">1440p60 · 超清</button>
+    <button class="qbtn" data-q="720">720p · 省流</button>
+    <span id="qnote" style="margin-left:4px"></span>
   </div>
 
   <div class="meta">
-    <span class="pill">分辨率 <b>1280 × 720</b></span>
+    <span class="pill hot">原生渲染 <b>1920 × 1080</b></span>
+    <span class="pill"><b>60 fps</b></span>
+    <span class="pill">CRF <b>16</b></span>
+    <span class="pill">码率 <b>≈ 8.3 Mbps</b></span>
     <span class="pill">时长 <b>20 s</b></span>
-    <span class="pill">帧率 <b>30 fps</b></span>
-    <span class="pill">编码 <b>H.264</b></span>
-    <span class="pill">文件 <b>8.9 MB</b></span>
+    <span class="pill">编码 <b>H.264 High</b></span>
     <span class="pill">音轨 <b>无（纯视觉）</b></span>
   </div>
 
   <div class="btns">
-    <a class="btn primary" href="previews/christmas_tree.mp4" download>⬇ 下载 MP4</a>
-    <a class="btn" href="christmas_tree.py" download>⬇ 下载源码 christmas_tree.py</a>
-    <a class="btn" href="https://github.com/Lp5271234/christmas-tree">⌥ 查看仓库</a>
-    <a class="btn" id="fs" href="#">⛶ 全屏播放</a>
+    <a class="btn primary" href="previews/christmas_tree.mp4" download>⬇ 下载 1080p60（19.7 MB）</a>
+    <a class="btn" href="previews/christmas_tree_1440p60.mp4" download>⬇ 下载 1440p60 母版（23.2 MB）</a>
+    <a class="btn" href="previews/christmas_tree_720p.mp4" download>⬇ 720p 省流版（8.5 MB）</a>
+    <a class="btn" href="christmas_tree.py" download>⬇ 源码 christmas_tree.py</a>
+    <a class="btn" href="https://github.com/Lp5271234/christmas-tree">⌥ 仓库</a>
   </div>
 
-  <div class="grid">
+  <h2>画质对比：旧 720p 全屏放大 vs 1080p 原生重渲</h2>
+  <p class="hint">左：原 720p / 3.5 Mbps 在 1080p 屏上铺满后的实际观感（光晕糊成一片、有 8×8 块）。右：同一份代码按 1920×1080 原生逐帧计算 + CRF16 高码率。两侧均为 1:1 像素裁切。</p>
+  <img class="cmp" src="previews/compare_720_vs_1080.png" alt="720p 与 1080p 裁切对比">
+
+  <div class="grid" style="margin-top:24px">
     <div class="card"><h3>0 – 3.5 s</h3><p>星点从夜空落向水面，极光已在；光点沿螺旋汇聚，低矮光树开始生长。</p></div>
     <div class="card"><h3>3.5 – 10.1 s</h3><p>粒子锥体与七圈螺旋升高，顶部八芒星呼吸闪烁，红金蓝绿彩球分批亮起。</p></div>
     <div class="card"><h3>9.3 – 11.1 s</h3><p>底部 Merry Christmas 淡入，与装饰灯球的出现重叠过渡。</p></div>
@@ -93,7 +120,7 @@
   </div>
 
   <div class="shots">
-    <img src="previews/final.jpg" alt="成片关键帧">
+    <img src="previews/final.jpg" alt="成片关键帧 1080p">
     <img src="previews/contact.jpg" alt="关键帧拼贴">
   </div>
 
@@ -101,6 +128,7 @@
   <p class="hint">需要 Python 3.10+、FFmpeg（关键帧导出另需 ImageMagick）。在本项目目录执行：</p>
   <pre><code>python -m pip install -r requirements.txt
 python christmas_tree.py --output christmas_tree.mp4
+python christmas_tree.py --width 1920 --height 1080 --fps 60 --output tree_1080p60.mp4
 python christmas_tree.py --output christmas_tree.mp4 --play   :: 渲染完直接播放
 python christmas_tree.py --stills                            :: 导出九张关键帧</code></pre>
 
@@ -114,15 +142,38 @@ python christmas_tree.py --stills                            :: 导出九张关�
   </footer>
 </div>
 <script>
-  document.getElementById('fs').addEventListener('click', function(e){
-    e.preventDefault();
-    var v = document.getElementById('v');
-    if (v.requestFullscreen) v.requestFullscreen();
-    else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
+  var v = document.getElementById('v'), src = document.getElementById('src');
+  var files = {
+    '1080': 'previews/christmas_tree.mp4',
+    '1440': 'previews/christmas_tree_1440p60.mp4',
+    '720':  'previews/christmas_tree_720p.mp4'
+  };
+  var notes = {
+    '1080': '默认，兼顾清晰度与加载速度',
+    '1440': '超采样超清，网速好时更锐',
+    '720':  '省流，移动网络友好'
+  };
+  document.querySelectorAll('.qbtn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var q = btn.dataset.q;
+      document.querySelectorAll('.qbtn').forEach(function(b){ b.classList.toggle('on', b === btn); });
+      document.getElementById('qnote').textContent = notes[q];
+      if (v.currentSrc.indexOf(files[q]) !== -1) return;
+      var t = v.currentTime, playing = !v.paused;
+      src.src = files[q];
+      v.load();
+      v.addEventListener('loadedmetadata', function once(){
+        v.currentTime = Math.min(t, v.duration || t);
+        if (playing) v.play().catch(function(){});
+        v.removeEventListener('loadedmetadata', once);
+      });
+    });
   });
-  fetch('christmas_tree.py').then(r => r.ok ? r.text() : Promise.reject(r.status))
-    .then(t => { document.getElementById('code').textContent = t; })
-    .catch(() => { document.getElementById('code').innerHTML =
+  document.getElementById('qnote').textContent = notes['1080'];
+
+  fetch('christmas_tree.py').then(function(r){ return r.ok ? r.text() : Promise.reject(r.status); })
+    .then(function(t){ document.getElementById('code').textContent = t; })
+    .catch(function(){ document.getElementById('code').innerHTML =
       '页面内加载失败，请直接打开 <a href="christmas_tree.py" style="color:#7fe3c0">christmas_tree.py</a>'; });
 </script>
 </body>
