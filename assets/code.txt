@@ -1,0 +1,22 @@
+def bloom(distance, radius):
+    falloff = distance / radius
+    return exp(-falloff ** 2)
+
+def starlight(angle, time):
+    pulse = 0.86 + 0.14 * cos(time)
+    rays = abs(cos(4 * angle))
+    return pulse * rays ** 12
+
+def garland(height, time):
+    turn = 14 * pi * height
+    phase = turn + time * 0.45
+    radius = 1 - height
+    return radius * cos(phase), height
+
+def snowflake(index, time):
+    drift = sin(index + time * 0.18)
+    fall = (index + time * 0.05) % 1
+    return drift, fall
+
+def ripple(distance, time):
+    return 0.05 * sin(distance * 40 - time * 2)

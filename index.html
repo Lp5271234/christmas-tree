@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>极光粒子圣诞树 · 程序动画</title>
+<meta name="description" content="NumPy 逐帧渲染的 20 秒极光粒子圣诞树程序动画，1280x720 / 30fps / H.264。">
+<style>
+  :root{
+    --bg:#05070f; --panel:#0b1220; --line:#1c2a44;
+    --fg:#e8f0ff; --dim:#8ea3c4; --accent:#7fe3c0; --gold:#ffd479;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:radial-gradient(1200px 700px at 50% -10%, #0d1a33 0%, #05070f 60%);
+    color:var(--fg); font:15px/1.7 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    padding:28px 18px 64px;
+  }
+  .wrap{max-width:1080px;margin:0 auto}
+  h1{font-size:clamp(22px,4vw,34px);margin:0 0 6px;letter-spacing:.5px}
+  h1 .star{color:var(--gold)}
+  .sub{color:var(--dim);margin:0 0 22px;font-size:14px}
+  .player{
+    position:relative;border-radius:16px;overflow:hidden;background:#000;
+    border:1px solid var(--line); box-shadow:0 18px 60px -20px rgba(0,0,0,.9), 0 0 0 1px rgba(127,227,192,.06);
+  }
+  video{display:block;width:100%;height:auto;background:#000}
+  .meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}
+  .pill{
+    font-size:12.5px;color:var(--dim);border:1px solid var(--line);background:var(--panel);
+    padding:5px 11px;border-radius:999px;white-space:nowrap
+  }
+  .pill b{color:var(--fg);font-weight:600}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:0 0 26px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .card h3{margin:0 0 8px;font-size:14px;color:var(--accent);font-weight:600;letter-spacing:.3px}
+  .card p{margin:0;font-size:13px;color:var(--dim)}
+  .btns{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 30px}
+  a.btn{
+    display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:13.5px;
+    padding:9px 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--fg);
+    transition:.18s
+  }
+  a.btn:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+  a.btn.primary{background:linear-gradient(135deg,#1d6f5a,#2b9e7c);border-color:transparent;color:#eafff7}
+  a.btn.primary:hover{filter:brightness(1.12);color:#fff}
+  .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:0 0 30px}
+  .shots img{width:100%;border-radius:10px;border:1px solid var(--line);display:block}
+  h2{font-size:16px;margin:30px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line);color:var(--fg)}
+  pre{
+    background:#070c16;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;
+    max-height:520px;font:12.5px/1.65 "Cascadia Code",Consolas,Menlo,monospace;color:#c7d6ee;margin:0
+  }
+  pre::-webkit-scrollbar{width:10px;height:10px}
+  pre::-webkit-scrollbar-thumb{background:#1e2f4d;border-radius:6px}
+  .hint{color:var(--dim);font-size:12.5px;margin:10px 0 0}
+  footer{margin-top:40px;color:#5f7396;font-size:12.5px;text-align:center}
+  footer a{color:var(--accent);text-decoration:none}
+  code.inline{background:#101a2c;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1><span class="star">✦</span> 极光粒子圣诞树</h1>
+  <p class="sub">NumPy 逐帧计算的 20 秒程序动画 —— 极光夜空、粒子锥形树、七圈螺旋光带、八芒星、彩球、水面涟漪与 Merry Christmas 淡入。不是剪辑原视频，每一帧都由代码算出来。</p>
+
+  <div class="player">
+    <video id="v" src="previews/christmas_tree.mp4" poster="previews/final.jpg"
+           controls autoplay muted loop playsinline preload="auto"></video>
+  </div>
+
+  <div class="meta">
+    <span class="pill">分辨率 <b>1280 × 720</b></span>
+    <span class="pill">时长 <b>20 s</b></span>
+    <span class="pill">帧率 <b>30 fps</b></span>
+    <span class="pill">编码 <b>H.264</b></span>
+    <span class="pill">文件 <b>8.9 MB</b></span>
+    <span class="pill">音轨 <b>无（纯视觉）</b></span>
+  </div>
+
+  <div class="btns">
+    <a class="btn primary" href="previews/christmas_tree.mp4" download>⬇ 下载 MP4</a>
+    <a class="btn" href="christmas_tree.py" download>⬇ 下载源码 christmas_tree.py</a>
+    <a class="btn" href="https://github.com/Lp5271234/christmas-tree">⌥ 查看仓库</a>
+    <a class="btn" id="fs" href="#">⛶ 全屏播放</a>
+  </div>
+
+  <div class="grid">
+    <div class="card"><h3>0 – 3.5 s</h3><p>星点从夜空落向水面，极光已在；光点沿螺旋汇聚，低矮光树开始生长。</p></div>
+    <div class="card"><h3>3.5 – 10.1 s</h3><p>粒子锥体与七圈螺旋升高，顶部八芒星呼吸闪烁，红金蓝绿彩球分批亮起。</p></div>
+    <div class="card"><h3>9.3 – 11.1 s</h3><p>底部 Merry Christmas 淡入，与装饰灯球的出现重叠过渡。</p></div>
+    <div class="card"><h3>11.1 – 20 s</h3><p>完整树持续旋转闪烁，飘雪、极光、涟漪不停；无切镜、无消失。</p></div>
+  </div>
+
+  <div class="shots">
+    <img src="previews/final.jpg" alt="成片关键帧">
+    <img src="previews/contact.jpg" alt="关键帧拼贴">
+  </div>
+
+  <h2>怎么自己跑出这段视频</h2>
+  <p class="hint">需要 Python 3.10+、FFmpeg（关键帧导出另需 ImageMagick）。在本项目目录执行：</p>
+  <pre><code>python -m pip install -r requirements.txt
+python christmas_tree.py --output christmas_tree.mp4
+python christmas_tree.py --output christmas_tree.mp4 --play   :: 渲染完直接播放
+python christmas_tree.py --stills                            :: 导出九张关键帧</code></pre>
+
+  <h2>源码 christmas_tree.py</h2>
+  <p class="hint">下面是从仓库直接加载的完整源码（固定随机种子，重复运行结果一致）。</p>
+  <pre id="code">加载中…</pre>
+
+  <footer>
+    源码仓库 <a href="https://github.com/Lp5271234/christmas-tree">Lp5271234/christmas-tree</a>
+    · 程序近似复刻，非逐像素拷贝
+  </footer>
+</div>
+<script>
+  document.getElementById('fs').addEventListener('click', function(e){
+    e.preventDefault();
+    var v = document.getElementById('v');
+    if (v.requestFullscreen) v.requestFullscreen();
+    else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
+  });
+  fetch('christmas_tree.py').then(r => r.ok ? r.text() : Promise.reject(r.status))
+    .then(t => { document.getElementById('code').textContent = t; })
+    .catch(() => { document.getElementById('code').innerHTML =
+      '页面内加载失败，请直接打开 <a href="christmas_tree.py" style="color:#7fe3c0">christmas_tree.py</a>'; });
+</script>
+</body>
+</html>
